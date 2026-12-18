@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Найти команду — TeamUp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
+            accent: { 500:'#8b5cf6',600:'#7c3aed' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 bg-gradient-to-br from-primary-600 to-accent-600 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-primary-700 to-accent-600 bg-clip-text text-transparent">TeamUp</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="events.html" class="text-slate-600 hover:text-primary-600 font-medium">Мероприятия</a>
+          <a href="find-team.html" class="text-primary-600 font-medium">Найти команду</a>
+          <a href="my-team.html" class="text-slate-600 hover:text-primary-600 font-medium">Моя команда</a>
+          <a href="participants.html" class="text-slate-600 hover:text-primary-600 font-medium">Участники</a>
+          <a href="organizers.html" class="text-slate-600 hover:text-primary-600 font-medium">Организаторам</a>
+        </div>
+                <div class="flex items-center gap-3">
+          <div data-auth="guest-menu" class="flex items-center gap-3">
+            <a href="login.html" data-auth="login" class="text-slate-600 hover:text-primary-600 font-medium hidden sm:block">Войти</a>
+            <a href="register.html" data-auth="register" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition">Регистрация</a>
+          </div>
+          <div data-auth="user-menu" class="hidden items-center gap-3">
+            <a data-user-profile href="profile.html" class="flex items-center gap-2 hover:opacity-90 transition">
+              <div data-user-avatar class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold"></div>
+              <span data-user-name class="text-sm font-medium text-slate-700 hidden sm:inline max-w-[120px] truncate"></span>
+            </a>
+            <a href="my-team.html" class="text-sm text-primary-600 font-medium hidden sm:inline hover:text-primary-700">Моя команда</a>
+            <button data-auth="logout" class="text-slate-500 hover:text-red-600 text-sm">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold mb-2">Найти команду или сокомандников</h1>
+      <p class="text-slate-600">Ищи команды с открытыми слотами или людей с complementary навыками</p>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200">
+      <button id="tab-teams" class="px-5 py-3 font-medium text-primary-600 border-b-2 border-primary-600">Открытые команды</button>
+      <button id="tab-people" class="px-5 py-3 font-medium text-slate-500 hover:text-slate-700">Ищут команду</button>
+      <button id="tab-create-team" class="px-5 py-3 font-medium text-slate-500 hover:text-slate-700">Создать команду</button>
+      <button id="tab-create-looking" class="px-5 py-3 font-medium text-slate-500 hover:text-slate-700">Объявление «ищу команду»</button>
+    </div>
+
+    <!-- Teams list -->
+    <div id="panel-teams">
+      <div id="teams-list" class="grid md:grid-cols-2 gap-6"></div>
+    </div>
+
+    <!-- Looking posts -->
+    <div id="panel-people" class="hidden">
+      <div id="looking-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- Create team -->
+    <div id="panel-create-team" class="hidden max-w-2xl">
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+        <h2 class="text-2xl font-bold mb-6">Создать новую команду</h2>
+        <form id="create-team-form" class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Название команды *</label>
+            <input name="name" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Neural Ninjas">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Мероприятие *</label>
+            <select name="event" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+              <option>AI Product Hack</option>
+              <option>CyberSec League</option>
+              <option>DataForge Challenge</option>
+              <option>IPEC 2026</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Описание и кого ищем *</label>
+            <textarea name="description" required rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Расскажите о проекте и нужных ролях..."></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Макс. размер</label>
+              <input name="maxSize" type="number" min="2" max="10" value="5" class="w-full border border-slate-300 rounded-lg px-3 py-2.5">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Ваши технологии</label>
+              <input name="skills" class="w-full border border-slate-300 rounded-lg px-3 py-2.5" placeholder="Python, FastAPI">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Кого ищем (через запятую)</label>
+            <input name="lookingFor" class="w-full border border-slate-300 rounded-lg px-3 py-2.5" placeholder="React, Figma, Design">
+          </div>
+          <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-xl font-semibold transition">Создать команду</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create looking post -->
+    <div id="panel-create-looking" class="hidden max-w-2xl">
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+        <h2 class="text-2xl font-bold mb-2">Объявление «ищу команду»</h2>
+        <p class="text-slate-500 text-sm mb-6">Другие участники увидят ваше объявление и смогут связаться с вами</p>
+        <form id="create-looking-form" class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Мероприятие *</label>
+            <select name="event" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5">
+              <option>Любое</option>
+              <option>AI Product Hack</option>
+              <option>CyberSec League</option>
+              <option>DataForge Challenge</option>
+              <option>IPEC 2026</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Сообщение *</label>
+            <textarea name="message" required rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2.5" placeholder="Кто я, что умею, какую роль ищу..."></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Роли / навыки</label>
+            <input name="roles" class="w-full border border-slate-300 rounded-lg px-3 py-2.5" placeholder="Frontend, React, UI">
+          </div>
+          <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-xl font-semibold transition">Опубликовать</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply modal -->
+  <div id="apply-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6">
+      <h2 class="text-xl font-bold mb-2">Заявка в команду</h2>
+      <p class="text-slate-500 text-sm mb-4" id="apply-team-name"></p>
+      <form id="apply-form">
+        <input type="hidden" name="teamId" id="apply-team-id">
+        <textarea name="message" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 mb-4" placeholder="Коротко о себе (необязательно)"></textarea>
+        <div class="flex gap-3">
+          <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white py-2.5 rounded-lg font-medium">Отправить заявку</button>
+          <button type="button" id="apply-cancel" class="px-4 border border-slate-300 rounded-lg hover:bg-slate-50">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Tabs
+    const tabs = {
+      teams: { btn: document.getElementById('tab-teams'), panel: document.getElementById('panel-teams') },
+      people: { btn: document.getElementById('tab-people'), panel: document.getElementById('panel-people') },
+      createTeam: { btn: document.getElementById('tab-create-team'), panel: document.getElementById('panel-create-team') },
+      createLooking: { btn: document.getElementById('tab-create-looking'), panel: document.getElementById('panel-create-looking') },
+    };
+
+    function showTab(name) {
+      Object.values(tabs).forEach(({ btn, panel }) => {
+        btn.classList.remove('text-primary-600', 'border-b-2', 'border-primary-600');
+        btn.classList.add('text-slate-500');
+        panel.classList.add('hidden');
+      });
+      tabs[name].btn.classList.add('text-primary-600', 'border-b-2', 'border-primary-600');
+      tabs[name].btn.classList.remove('text-slate-500');
+      tabs[name].panel.classList.remove('hidden');
+    }
+
+    tabs.teams.btn.onclick = () => showTab('teams');
+    tabs.people.btn.onclick = () => showTab('people');
+    tabs.createTeam.btn.onclick = () => {
+      if (!getCurrentUser()) { location.href = 'login.html?redirect=find-team.html'; return; }
+      showTab('createTeam');
+    };
+    tabs.createLooking.btn.onclick = () => {
+      if (!getCurrentUser()) { location.href = 'login.html?redirect=find-team.html'; return; }
+      showTab('createLooking');
+    };
+
+    if (location.hash === '#create-looking') showTab('createLooking');
+
+    // Render teams
+    function renderTeams() {
+      const list = document.getElementById('teams-list');
+      const teams = getTeams().filter(t => t.status === 'open' || t.status === 'full').sort((a,b) => b.createdAt - a.createdAt);
+      const current = getCurrentUser();
+      const myApps = current ? getMyApplications() : [];
+
+      if (!teams.length) {
+        list.innerHTML = '<p class="text-slate-500 col-span-2">Пока нет открытых команд. Создайте первую!</p>';
+        return;
+      }
+
+      list.innerHTML = teams.map(t => {
+        const captain = getUserById(t.captainId);
+        const members = t.members.map(id => getUserById(id)).filter(Boolean);
+        const isMember = current && t.members.includes(current.id);
+        const hasApplied = myApps.some(a => a.teamId === t.id && a.status === 'pending');
+        const isFull = t.members.length >= t.maxSize;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h3 class="text-xl font-bold">${t.name}</h3>
+                <div class="text-sm text-slate-500 mt-0.5">${t.event} · ${t.members.length}/${t.maxSize} участников</div>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full ${isFull ? 'bg-slate-100 text-slate-600' : 'bg-green-100 text-green-700'}">${isFull ? 'Заполнена' : 'Открыта'}</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-4">${t.description}</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${(t.skills || []).map(s => `<span class="bg-blue-50 text-blue-700 text-xs font-medium px-2.5 py-1 rounded-full">${s}</span>`).join('')}
+              ${(t.lookingFor || []).map(s => `<span class="bg-amber-50 text-amber-700 text-xs font-medium px-2.5 py-1 rounded-full">Ищем: ${s}</span>`).join('')}
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex -space-x-2">
+                ${members.map(m => `
+                  <a href="profile.html?id=${m.id}" title="${m.firstName} ${m.lastName}" class="w-9 h-9 rounded-full bg-gradient-to-br ${avatarColor(m.firstName)} border-2 border-white flex items-center justify-center text-white text-xs font-bold">${initials(m.firstName, m.lastName)}</a>
+                `).join('')}
+              </div>
+              <div>
+                ${isMember ? '<span class="text-sm text-green-600 font-medium">Вы в команде</span>' :
+                  hasApplied ? '<span class="text-sm text-amber-600 font-medium">Заявка отправлена</span>' :
+                  isFull ? '' :
+                  `<button onclick="openApply('${t.id}', '${t.name.replace(/'/g, "\\'")}')" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Подать заявку</button>`}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Render looking posts
+    function renderLooking() {
+      const list = document.getElementById('looking-list');
+      const posts = getLookingPosts().sort((a,b) => b.createdAt - a.createdAt);
+      if (!posts.length) {
+        list.innerHTML = '<p class="text-slate-500 col-span-3">Пока никто не ищет команду. Создайте объявление!</p>';
+        return;
+      }
+      list.innerHTML = posts.map(p => {
+        const u = getUserById(p.userId);
+        if (!u) return '';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center gap-4 mb-4">
+              <a href="profile.html?id=${u.id}" class="w-14 h-14 rounded-full bg-gradient-to-br ${avatarColor(u.firstName)} flex items-center justify-center text-white font-bold text-lg flex-shrink-0">${initials(u.firstName, u.lastName)}</a>
+              <div>
+                <a href="profile.html?id=${u.id}" class="font-bold text-lg hover:text-primary-600">${u.firstName} ${u.lastName}</a>
+                <div class="text-sm text-slate-500">${u.role}${u.experience ? ' · ' + u.experience : ''}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${(p.roles || u.skills || []).slice(0,6).map(s => `<span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded">${s}</span>`).join('')}
+            </div>
+            <p class="text-sm text-slate-600 mb-2">${p.message}</p>
+            <div class="text-xs text-slate-400 mb-4">${p.event} · ${timeAgo(p.createdAt)}</div>
+            <a href="profile.html?id=${u.id}" class="block text-center bg-primary-600 hover:bg-primary-700 text-white py-2 rounded-lg text-sm font-medium transition">Открыть профиль</a>
+          </div>`;
+      }).join('');
+    }
+
+    // Apply modal
+    window.openApply = function(teamId, teamName) {
+      if (!getCurrentUser()) {
+        location.href = 'login.html?redirect=find-team.html';
+        return;
+      }
+      document.getElementById('apply-team-id').value = teamId;
+      document.getElementById('apply-team-name').textContent = teamName;
+      document.getElementById('apply-modal').classList.remove('hidden');
+    };
+    document.getElementById('apply-cancel').onclick = () => document.getElementById('apply-modal').classList.add('hidden');
+    document.getElementById('apply-form').onsubmit = (e) => {
+      e.preventDefault();
+      const teamId = document.getElementById('apply-team-id').value;
+      const message = e.target.message.value;
+      const res = applyToTeam(teamId, message);
+      if (!res.ok) { toast(res.error, 'error'); return; }
+      document.getElementById('apply-modal').classList.add('hidden');
+      toast('Заявка отправлена!', 'success');
+      renderTeams();
+    };
+
+    // Create team
+    document.getElementById('create-team-form').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const res = createTeam({
+        name: fd.get('name'),
+        event: fd.get('event'),
+        description: fd.get('description'),
+        skills: fd.get('skills'),
+        lookingFor: fd.get('lookingFor'),
+        maxSize: fd.get('maxSize'),
+      });
+      if (!res.ok) { toast(res.error, 'error'); return; }
+      toast('Команда создана!', 'success');
+      e.target.reset();
+      showTab('teams');
+      renderTeams();
+    };
+
+    // Create looking post
+    document.getElementById('create-looking-form').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const res = createLookingPost({
+        event: fd.get('event'),
+        message: fd.get('message'),
+        roles: fd.get('roles'),
+      });
+      if (!res.ok) { toast(res.error, 'error'); return; }
+      toast('Объявление опубликовано!', 'success');
+      e.target.reset();
+      showTab('people');
+      renderLooking();
+    };
+
+    renderTeams();
+    renderLooking();
+  </script>
+</body>
+</html>

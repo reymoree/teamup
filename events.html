@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мероприятия — TeamUp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
+            accent: { 500:'#8b5cf6',600:'#7c3aed' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 bg-gradient-to-br from-primary-600 to-accent-600 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-primary-700 to-accent-600 bg-clip-text text-transparent">TeamUp</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="events.html" class="text-primary-600 font-medium">Мероприятия</a>
+          <a href="find-team.html" class="text-slate-600 hover:text-primary-600 font-medium">Найти команду</a>
+          <a href="my-team.html" class="text-slate-600 hover:text-primary-600 font-medium">Моя команда</a>
+          <a href="participants.html" class="text-slate-600 hover:text-primary-600 font-medium">Участники</a>
+          <a href="organizers.html" class="text-slate-600 hover:text-primary-600 font-medium">Организаторам</a>
+        </div>
+                <div class="flex items-center gap-3">
+          <div data-auth="guest-menu" class="flex items-center gap-3">
+            <a href="login.html" data-auth="login" class="text-slate-600 hover:text-primary-600 font-medium hidden sm:block">Войти</a>
+            <a href="register.html" data-auth="register" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition">Регистрация</a>
+          </div>
+          <div data-auth="user-menu" class="hidden items-center gap-3">
+            <a data-user-profile href="profile.html" class="flex items-center gap-2 hover:opacity-90 transition">
+              <div data-user-avatar class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold"></div>
+              <span data-user-name class="text-sm font-medium text-slate-700 hidden sm:inline max-w-[120px] truncate"></span>
+            </a>
+            <a href="my-team.html" class="text-sm text-primary-600 font-medium hidden sm:inline hover:text-primary-700">Моя команда</a>
+            <button data-auth="logout" class="text-slate-500 hover:text-red-600 text-sm">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold mb-2">Календарь мероприятий</h1>
+      <p class="text-slate-600">Хакатоны, CTF, ML-соревнования и другие IT-события. Найди команду прямо здесь.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-3 mb-8">
+      <button class="bg-primary-600 text-white px-4 py-2 rounded-full text-sm font-medium">Все</button>
+      <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-50">Хакатоны</button>
+      <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-50">CTF</button>
+      <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-50">ML</button>
+      <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-50">Алгоритмы</button>
+      <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-50">Онлайн</button>
+      <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-50">Офлайн / Гибрид</button>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Event -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="md:flex">
+          <div class="md:w-48 h-40 md:h-auto bg-gradient-to-br from-blue-600 to-indigo-700 flex-shrink-0 flex items-center justify-center relative">
+            <div class="text-white text-center p-4">
+              <div class="text-3xl font-bold">16–18</div>
+              <div class="text-sm opacity-80">января 2027</div>
+            </div>
+            <span class="absolute top-3 left-3 bg-white/20 backdrop-blur text-white text-xs px-2 py-1 rounded-full">Хакатон</span>
+          </div>
+          <div class="p-6 flex-1">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h2 class="text-xl font-bold">AI Product Hack</h2>
+                <div class="text-sm text-slate-500 mt-1 flex items-center gap-3">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Онлайн + Москва
+                  </span>
+                  <span>· Призовой фонд 1 200 000 ₽</span>
+                </div>
+              </div>
+              <span class="bg-green-100 text-green-700 text-xs font-medium px-2.5 py-1 rounded-full">Регистрация открыта</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-4">Создай AI-продукт за 48 часов. Треки: HealthTech, EdTech, FinTech. Команды 3–5 человек. Финал и питчинг в Москве.</p>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-sm text-slate-500">
+                <span>128 участников</span>
+                <span>24 команды</span>
+                <span class="text-primary-600 font-medium">18 человек ищут команду</span>
+              </div>
+              <div class="flex gap-2">
+                <a href="find-team.html" class="border border-primary-600 text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-lg text-sm font-medium transition">Найти команду</a>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Подробнее</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="md:flex">
+          <div class="md:w-48 h-40 md:h-auto bg-gradient-to-br from-emerald-600 to-teal-700 flex-shrink-0 flex items-center justify-center relative">
+            <div class="text-white text-center p-4">
+              <div class="text-3xl font-bold">20–22</div>
+              <div class="text-sm opacity-80">января 2027</div>
+            </div>
+            <span class="absolute top-3 left-3 bg-white/20 backdrop-blur text-white text-xs px-2 py-1 rounded-full">CTF</span>
+          </div>
+          <div class="p-6 flex-1">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h2 class="text-xl font-bold">CyberSec League</h2>
+                <div class="text-sm text-slate-500 mt-1 flex items-center gap-3">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Онлайн
+                  </span>
+                  <span>· Призы и сертификаты</span>
+                </div>
+              </div>
+              <span class="bg-green-100 text-green-700 text-xs font-medium px-2.5 py-1 rounded-full">Регистрация открыта</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-4">Командный CTF для студентов и специалистов. Форматы Jeopardy и Attack/Defense. Размер команды до 4 человек.</p>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-sm text-slate-500">
+                <span>89 участников</span>
+                <span>19 команд</span>
+                <span class="text-primary-600 font-medium">12 человек ищут команду</span>
+              </div>
+              <div class="flex gap-2">
+                <a href="find-team.html" class="border border-primary-600 text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-lg text-sm font-medium transition">Найти команду</a>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Подробнее</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="md:flex">
+          <div class="md:w-48 h-40 md:h-auto bg-gradient-to-br from-violet-600 to-purple-700 flex-shrink-0 flex items-center justify-center relative">
+            <div class="text-white text-center p-4">
+              <div class="text-3xl font-bold">25 янв</div>
+              <div class="text-sm opacity-80">– 8 фев</div>
+            </div>
+            <span class="absolute top-3 left-3 bg-white/20 backdrop-blur text-white text-xs px-2 py-1 rounded-full">ML</span>
+          </div>
+          <div class="p-6 flex-1">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h2 class="text-xl font-bold">DataForge Challenge</h2>
+                <div class="text-sm text-slate-500 mt-1 flex items-center gap-3">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Онлайн
+                  </span>
+                  <span>· GPU + Jupyter</span>
+                </div>
+              </div>
+              <span class="bg-green-100 text-green-700 text-xs font-medium px-2.5 py-1 rounded-full">Регистрация открыта</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-4">Соревнование по машинному обучению в стиле Kaggle. Автоматическая оценка, лидерборд в реальном времени. Можно участвовать индивидуально или командой до 5 человек.</p>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-sm text-slate-500">
+                <span>210 участников</span>
+                <span>41 команда</span>
+                <span class="text-primary-600 font-medium">27 человек ищут команду</span>
+              </div>
+              <div class="flex gap-2">
+                <a href="find-team.html" class="border border-primary-600 text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-lg text-sm font-medium transition">Найти команду</a>
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Подробнее</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 4 -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="md:flex">
+          <div class="md:w-48 h-40 md:h-auto bg-gradient-to-br from-rose-600 to-pink-700 flex-shrink-0 flex items-center justify-center relative">
+            <div class="text-white text-center p-4">
+              <div class="text-3xl font-bold">13–19</div>
+              <div class="text-sm opacity-80">дек 2026</div>
+            </div>
+            <span class="absolute top-3 left-3 bg-white/20 backdrop-blur text-white text-xs px-2 py-1 rounded-full">Хакатон</span>
+          </div>
+          <div class="p-6 flex-1">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h2 class="text-xl font-bold">IPEC 2026</h2>
+                <div class="text-sm text-slate-500 mt-1 flex items-center gap-3">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Онлайн + Тбилиси
+                  </span>
+                  <span>· $5000</span>
+                </div>
+              </div>
+              <span class="bg-amber-100 text-amber-700 text-xs font-medium px-2.5 py-1 rounded-full">Скоро финал</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-4">International Product Engineering Cup. Онлайн-туры + 24-часовой командный хакатон в финале. Проектирование систем и работающий прототип.</p>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-sm text-slate-500">
+                <span>340 участников</span>
+                <span>68 команд</span>
+              </div>
+              <div class="flex gap-2">
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Подробнее</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

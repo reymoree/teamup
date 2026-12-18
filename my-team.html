@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя команда — TeamUp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' },
+            accent: { 500:'#8b5cf6',600:'#7c3aed' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 bg-gradient-to-br from-primary-600 to-accent-600 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-primary-700 to-accent-600 bg-clip-text text-transparent">TeamUp</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="events.html" class="text-slate-600 hover:text-primary-600 font-medium">Мероприятия</a>
+          <a href="find-team.html" class="text-slate-600 hover:text-primary-600 font-medium">Найти команду</a>
+          <a href="participants.html" class="text-slate-600 hover:text-primary-600 font-medium">Участники</a>
+          <a href="my-team.html" class="text-primary-600 font-medium">Моя команда</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <div data-auth="guest-menu" class="flex items-center gap-3">
+            <a href="login.html" data-auth="login" class="text-slate-600 hover:text-primary-600 font-medium">Войти</a>
+            <a href="register.html" data-auth="register" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition">Регистрация</a>
+          </div>
+          <div data-auth="user-menu" class="hidden flex items-center gap-3">
+            <a data-user-profile href="profile.html" class="flex items-center gap-2 hover:opacity-90">
+              <div data-user-avatar class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold"></div>
+              <span data-user-name class="text-sm font-medium text-slate-700 hidden sm:inline"></span>
+            </a>
+            <a href="my-team.html" class="text-sm text-primary-600 font-medium hidden sm:inline">Моя команда</a>
+            <button data-auth="logout" class="text-slate-500 hover:text-red-600 text-sm">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="root">
+    <div class="text-center text-slate-500 py-20">Загрузка...</div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const user = requireAuth('login.html');
+    if (!user) { /* redirected */ }
+
+    function render() {
+      const root = document.getElementById('root');
+      const myTeams = getTeams().filter(t => t.members.includes(user.id));
+      const captainTeams = myTeams.filter(t => t.captainId === user.id);
+      const memberTeams = myTeams.filter(t => t.captainId !== user.id);
+
+      let html = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 class="text-3xl font-bold">Моя команда</h1>
+            <p class="text-slate-600 mt-1">Управляйте командами и заявками</p>
+          </div>
+          <a href="find-team.html" class="inline-flex justify-center bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl font-medium transition">+ Создать команду</a>
+        </div>`;
+
+      if (!myTeams.length) {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
+            <div class="text-5xl mb-4">👥</div>
+            <h2 class="text-xl font-bold mb-2">У вас пока нет команды</h2>
+            <p class="text-slate-500 mb-6">Создайте свою или подайте заявку в существующую</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="find-team.html" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-xl font-medium">Создать команду</a>
+              <a href="find-team.html" class="border border-slate-300 hover:bg-slate-50 px-6 py-2.5 rounded-xl font-medium">Найти команду</a>
+            </div>
+          </div>`;
+        root.innerHTML = html;
+        return;
+      }
+
+      // Captain teams with applications
+      captainTeams.forEach(team => {
+        const members = team.members.map(id => getUserById(id)).filter(Boolean);
+        const apps = getApplicationsForTeam(team.id).filter(a => a.status === 'pending');
+        const allApps = getApplicationsForTeam(team.id);
+
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm mb-6 overflow-hidden">
+            <div class="p-6 border-b border-slate-100">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-xl font-bold">${team.name}</h2>
+                    <span class="bg-violet-100 text-violet-700 text-xs font-medium px-2 py-0.5 rounded-full">Капитан</span>
+                  </div>
+                  <div class="text-sm text-slate-500 mt-1">${team.event} · ${team.members.length}/${team.maxSize} участников · ${team.status === 'open' ? 'открыта' : team.status}</div>
+                </div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full ${team.members.length >= team.maxSize ? 'bg-slate-100 text-slate-600' : 'bg-green-100 text-green-700'}">${team.members.length >= team.maxSize ? 'Заполнена' : 'Набирает'}</span>
+              </div>
+              <p class="text-slate-600 text-sm mt-3">${team.description || ''}</p>
+              <div class="flex flex-wrap gap-2 mt-3">
+                ${(team.skills || []).map(s => `<span class="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full">${s}</span>`).join('')}
+                ${(team.lookingFor || []).map(s => `<span class="bg-amber-50 text-amber-700 text-xs px-2 py-0.5 rounded-full">Ищем: ${s}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="p-6 border-b border-slate-100">
+              <h3 class="font-semibold mb-3">Участники (${members.length})</h3>
+              <div class="flex flex-wrap gap-3">
+                ${members.map(m => `
+                  <a href="profile.html?id=${m.id}" class="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 rounded-xl px-3 py-2 transition">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br ${avatarColor(m.firstName)} flex items-center justify-center text-white text-xs font-bold">${initials(m.firstName, m.lastName)}</div>
+                    <div>
+                      <div class="text-sm font-medium">${m.firstName} ${m.lastName}${m.id === team.captainId ? ' · капитан' : ''}</div>
+                      <div class="text-xs text-slate-500">${m.role || ''}</div>
+                    </div>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-semibold mb-3">Заявки ${apps.length ? `<span class="text-primary-600">(${apps.length} новых)</span>` : ''}</h3>
+              ${!allApps.length ? '<p class="text-slate-500 text-sm">Пока нет заявок. Поделитесь ссылкой на команду или подождите откликов.</p>' : ''}
+              <div class="space-y-3">
+                ${allApps.sort((a,b) => b.createdAt - a.createdAt).map(a => {
+                  const applicant = getUserById(a.userId);
+                  if (!applicant) return '';
+                  const statusBadge = a.status === 'pending'
+                    ? '<span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">На рассмотрении</span>'
+                    : a.status === 'accepted'
+                    ? '<span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Принята</span>'
+                    : '<span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Отклонена</span>';
+                  return `
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-slate-50 rounded-xl">
+                      <a href="profile.html?id=${applicant.id}" class="flex items-center gap-3 flex-1 min-w-0">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-br ${avatarColor(applicant.firstName)} flex items-center justify-center text-white font-bold flex-shrink-0">${initials(applicant.firstName, applicant.lastName)}</div>
+                        <div class="min-w-0">
+                          <div class="font-medium truncate">${applicant.firstName} ${applicant.lastName}</div>
+                          <div class="text-sm text-slate-500 truncate">${applicant.role || ''} · ${(applicant.skills || []).slice(0,3).join(', ')}</div>
+                          ${a.message ? `<div class="text-sm text-slate-600 mt-0.5">«${a.message}»</div>` : ''}
+                          <div class="text-xs text-slate-400 mt-0.5">${timeAgo(a.createdAt)}</div>
+                        </div>
+                      </a>
+                      <div class="flex items-center gap-2 flex-shrink-0">
+                        ${statusBadge}
+                        ${a.status === 'pending' ? `
+                          <button onclick="handleApp('${a.id}', true)" class="bg-green-600 hover:bg-green-700 text-white text-sm px-3 py-1.5 rounded-lg">Принять</button>
+                          <button onclick="handleApp('${a.id}', false)" class="border border-slate-300 hover:bg-white text-sm px-3 py-1.5 rounded-lg">Отклонить</button>
+                        ` : ''}
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+      });
+
+      // Teams where user is just a member
+      memberTeams.forEach(team => {
+        const members = team.members.map(id => getUserById(id)).filter(Boolean);
+        const captain = getUserById(team.captainId);
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm mb-6 p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl font-bold">${team.name}</h2>
+                  <span class="bg-slate-100 text-slate-600 text-xs font-medium px-2 py-0.5 rounded-full">Участник</span>
+                </div>
+                <div class="text-sm text-slate-500 mt-1">${team.event} · капитан: ${captain ? captain.firstName + ' ' + captain.lastName : '—'}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${members.map(m => `
+                <a href="profile.html?id=${m.id}" class="flex items-center gap-2 bg-slate-50 rounded-xl px-3 py-2">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br ${avatarColor(m.firstName)} flex items-center justify-center text-white text-xs font-bold">${initials(m.firstName, m.lastName)}</div>
+                  <span class="text-sm font-medium">${m.firstName}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>`;
+      });
+
+      root.innerHTML = html;
+    }
+
+    window.handleApp = function(appId, accept) {
+      const res = respondToApplication(appId, accept);
+      if (!res.ok) { toast(res.error, 'error'); return; }
+      toast(accept ? 'Участник принят в команду' : 'Заявка отклонена', 'success');
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

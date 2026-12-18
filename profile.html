@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль — TeamUp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8' },
+            accent: { 500:'#8b5cf6',600:'#7c3aed' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 bg-gradient-to-br from-primary-600 to-accent-600 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-primary-700 to-accent-600 bg-clip-text text-transparent">TeamUp</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="events.html" class="text-slate-600 hover:text-primary-600 font-medium">Мероприятия</a>
+          <a href="find-team.html" class="text-slate-600 hover:text-primary-600 font-medium">Найти команду</a>
+          <a href="participants.html" class="text-slate-600 hover:text-primary-600 font-medium">Участники</a>
+        </div>
+                <div class="flex items-center gap-3">
+          <div data-auth="guest-menu" class="flex items-center gap-3">
+            <a href="login.html" data-auth="login" class="text-slate-600 hover:text-primary-600 font-medium hidden sm:block">Войти</a>
+            <a href="register.html" data-auth="register" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition">Регистрация</a>
+          </div>
+          <div data-auth="user-menu" class="hidden items-center gap-3">
+            <a data-user-profile href="profile.html" class="flex items-center gap-2 hover:opacity-90 transition">
+              <div data-user-avatar class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold"></div>
+              <span data-user-name class="text-sm font-medium text-slate-700 hidden sm:inline max-w-[120px] truncate"></span>
+            </a>
+            <a href="my-team.html" class="text-sm text-primary-600 font-medium hidden sm:inline hover:text-primary-700">Моя команда</a>
+            <button data-auth="logout" class="text-slate-500 hover:text-red-600 text-sm">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="profile-root">
+    <div class="text-center text-slate-500 py-20">Загрузка...</div>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+      <h2 class="text-xl font-bold mb-4">Редактировать профиль</h2>
+      <form id="edit-form" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium mb-1">Имя</label>
+            <input name="firstName" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Фамилия</label>
+            <input name="lastName" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Роль</label>
+          <input name="role" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Навыки (через запятую)</label>
+          <input name="skills" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Опыт</label>
+          <input name="experience" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">GitHub</label>
+          <input name="github" class="w-full border border-slate-300 rounded-lg px-3 py-2" placeholder="username">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">О себе</label>
+          <textarea name="bio" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2"></textarea>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" name="lookingForTeam" id="looking-check" class="rounded border-slate-300 text-primary-600">
+          <label for="looking-check" class="text-sm">Ищу команду</label>
+        </div>
+        <div class="flex gap-3 pt-2">
+          <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white py-2.5 rounded-lg font-medium">Сохранить</button>
+          <button type="button" id="edit-cancel" class="px-4 border border-slate-300 rounded-lg hover:bg-slate-50">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const current = getCurrentUser();
+    let profileId = params.get('id');
+    if (!profileId && current) {
+      profileId = current.id;
+      // normalize URL
+      history.replaceState(null, '', 'profile.html?id=' + profileId);
+    }
+    if (!profileId) {
+      location.href = 'login.html?redirect=profile.html';
+    }
+
+    function renderProfile() {
+      const user = getUserById(profileId);
+      const root = document.getElementById('profile-root');
+      if (!user) {
+        root.innerHTML = '<div class="text-center py-20 text-slate-500">Пользователь не найден. <a href="participants.html" class="text-primary-600">К участникам</a></div>';
+        return;
+      }
+      const isOwn = current && current.id === user.id;
+      const color = avatarColor(user.firstName + user.lastName);
+      const teams = getTeams().filter(t => t.members.includes(user.id));
+      const lookingPosts = getLookingPosts().filter(p => p.userId === user.id);
+      const myApps = isOwn ? getMyApplications() : [];
+      const captainTeams = isOwn ? getTeams().filter(t => t.captainId === user.id) : [];
+
+      // pending applications for teams I captain
+      let pendingAppsHtml = '';
+      if (isOwn && captainTeams.length) {
+        const pending = getApplications().filter(a => a.status === 'pending' && captainTeams.some(t => t.id === a.teamId));
+        if (pending.length) {
+          pendingAppsHtml = `
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-6">
+              <h3 class="font-bold text-lg mb-4">Заявки в мои команды (${pending.length})</h3>
+              <div class="space-y-3">
+                ${pending.map(a => {
+                  const applicant = getUserById(a.userId);
+                  const team = getTeamById(a.teamId);
+                  if (!applicant || !team) return '';
+                  return `
+                    <div class="flex items-center gap-4 p-3 bg-slate-50 rounded-xl" data-app-id="${a.id}">
+                      <a href="profile.html?id=${applicant.id}" class="w-10 h-10 rounded-full bg-gradient-to-br ${avatarColor(applicant.firstName)} flex items-center justify-center text-white text-sm font-bold flex-shrink-0">${initials(applicant.firstName, applicant.lastName)}</a>
+                      <div class="flex-1 min-w-0">
+                        <a href="profile.html?id=${applicant.id}" class="font-medium hover:text-primary-600">${applicant.firstName} ${applicant.lastName}</a>
+                        <div class="text-sm text-slate-500">→ ${team.name} · ${applicant.role}</div>
+                        ${a.message ? `<div class="text-sm text-slate-600 mt-0.5">«${a.message}»</div>` : ''}
+                      </div>
+                      <div class="flex gap-2">
+                        <button onclick="handleApp('${a.id}', true)" class="bg-green-600 hover:bg-green-700 text-white text-sm px-3 py-1.5 rounded-lg">Принять</button>
+                        <button onclick="handleApp('${a.id}', false)" class="border border-slate-300 hover:bg-slate-100 text-sm px-3 py-1.5 rounded-lg">Отклонить</button>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }
+      }
+
+      root.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6">
+          <div class="h-28 bg-gradient-to-r from-primary-600 to-accent-600"></div>
+          <div class="px-6 pb-6">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-4 -mt-12">
+              <div class="w-24 h-24 rounded-2xl bg-gradient-to-br ${color} border-4 border-white shadow flex items-center justify-center text-white text-2xl font-bold">${initials(user.firstName, user.lastName)}</div>
+              <div class="flex-1 pt-2 sm:pt-0">
+                <h1 class="text-2xl font-bold">${user.firstName} ${user.lastName}</h1>
+                <div class="text-slate-500">${user.role}${user.experience ? ' · ' + user.experience : ''}</div>
+              </div>
+              <div class="flex gap-2">
+                ${user.lookingForTeam ? '<span class="bg-green-100 text-green-700 text-xs font-medium px-2.5 py-1 rounded-full self-center">Ищет команду</span>' : ''}
+                ${isOwn ? '<button id="btn-edit" class="border border-slate-300 hover:bg-slate-50 px-4 py-2 rounded-lg text-sm font-medium">Редактировать</button>' : ''}
+                ${!isOwn && current ? `<a href="find-team.html" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium">Пригласить в команду</a>` : ''}
+              </div>
+            </div>
+            <div class="mt-6 grid sm:grid-cols-3 gap-4 text-sm">
+              <div class="bg-slate-50 rounded-xl p-3"><div class="text-slate-500">Рейтинг</div><div class="font-bold text-lg">${user.rating || 1000}</div></div>
+              <div class="bg-slate-50 rounded-xl p-3"><div class="text-slate-500">GitHub</div><div class="font-medium">${user.github ? '<a href="https://github.com/'+user.github+'" target="_blank" class="text-primary-600">@'+user.github+'</a>' : '—'}</div></div>
+              <div class="bg-slate-50 rounded-xl p-3"><div class="text-slate-500">Email</div><div class="font-medium truncate">${isOwn ? user.email : 'скрыт'}</div></div>
+            </div>
+            ${user.bio ? `<p class="mt-4 text-slate-600">${user.bio}</p>` : ''}
+            <div class="mt-4 flex flex-wrap gap-2">
+              ${(user.skills || []).map(s => `<span class="bg-primary-50 text-primary-700 text-xs font-medium px-2.5 py-1 rounded-full">${s}</span>`).join('') || '<span class="text-slate-400 text-sm">Навыки не указаны</span>'}
+            </div>
+          </div>
+        </div>
+
+        ${pendingAppsHtml}
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="font-bold text-lg mb-4">Команды</h3>
+            ${teams.length ? teams.map(t => `
+              <div class="p-3 bg-slate-50 rounded-xl mb-2">
+                <div class="font-medium">${t.name}</div>
+                <div class="text-sm text-slate-500">${t.event} · ${t.members.length}/${t.maxSize} · ${t.captainId === user.id ? 'капитан' : 'участник'}</div>
+              </div>
+            `).join('') : '<p class="text-slate-500 text-sm">Пока нет команд</p>'}
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="font-bold text-lg mb-4">Ищет команду</h3>
+            ${lookingPosts.length ? lookingPosts.map(p => `
+              <div class="p-3 bg-slate-50 rounded-xl mb-2">
+                <div class="text-sm font-medium">${p.event}</div>
+                <div class="text-sm text-slate-600 mt-1">${p.message}</div>
+                <div class="text-xs text-slate-400 mt-1">${timeAgo(p.createdAt)}</div>
+              </div>
+            `).join('') : '<p class="text-slate-500 text-sm">Нет активных объявлений</p>'}
+            ${isOwn ? '<a href="find-team.html#create-looking" class="inline-block mt-3 text-primary-600 text-sm font-medium hover:text-primary-700">+ Создать объявление</a>' : ''}
+          </div>
+        </div>
+
+        ${isOwn && myApps.length ? `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mt-6">
+            <h3 class="font-bold text-lg mb-4">Мои заявки в команды</h3>
+            <div class="space-y-2">
+              ${myApps.map(a => {
+                const team = getTeamById(a.teamId);
+                const statusColor = a.status === 'accepted' ? 'text-green-600 bg-green-50' : a.status === 'rejected' ? 'text-red-600 bg-red-50' : 'text-amber-600 bg-amber-50';
+                const statusText = a.status === 'accepted' ? 'Принята' : a.status === 'rejected' ? 'Отклонена' : 'На рассмотрении';
+                return `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                  <div><div class="font-medium">${team ? team.name : '—'}</div><div class="text-sm text-slate-500">${team ? team.event : ''}</div></div>
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-full ${statusColor}">${statusText}</span>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      if (isOwn) {
+        document.getElementById('btn-edit')?.addEventListener('click', openEdit);
+      }
+    }
+
+    function openEdit() {
+      const user = getUserById(profileId);
+      const form = document.getElementById('edit-form');
+      form.firstName.value = user.firstName;
+      form.lastName.value = user.lastName;
+      form.role.value = user.role || '';
+      form.skills.value = (user.skills || []).join(', ');
+      form.experience.value = user.experience || '';
+      form.github.value = user.github || '';
+      form.bio.value = user.bio || '';
+      form.lookingForTeam.checked = !!user.lookingForTeam;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('edit-cancel').addEventListener('click', () => {
+      document.getElementById('edit-modal').classList.add('hidden');
+    });
+
+    document.getElementById('edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      updateUser(profileId, {
+        firstName: fd.get('firstName'),
+        lastName: fd.get('lastName'),
+        role: fd.get('role'),
+        skills: String(fd.get('skills')).split(',').map(s => s.trim()).filter(Boolean),
+        experience: fd.get('experience'),
+        github: fd.get('github'),
+        bio: fd.get('bio'),
+        lookingForTeam: e.target.lookingForTeam.checked,
+      });
+      document.getElementById('edit-modal').classList.add('hidden');
+      toast('Профиль обновлён', 'success');
+      renderProfile();
+    });
+
+    window.handleApp = function(appId, accept) {
+      const res = respondToApplication(appId, accept);
+      if (!res.ok) { toast(res.error, 'error'); return; }
+      toast(accept ? 'Заявка принята' : 'Заявка отклонена', 'success');
+      renderProfile();
+    };
+
+    renderProfile();
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Организаторам — TeamUp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
+            accent: { 500:'#8b5cf6',600:'#7c3aed' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Inter',system-ui,sans-serif}
+    .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 bg-gradient-to-br from-primary-600 to-accent-600 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-primary-700 to-accent-600 bg-clip-text text-transparent">TeamUp</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="events.html" class="text-slate-600 hover:text-primary-600 font-medium">Мероприятия</a>
+          <a href="find-team.html" class="text-slate-600 hover:text-primary-600 font-medium">Найти команду</a>
+          <a href="participants.html" class="text-slate-600 hover:text-primary-600 font-medium">Участники</a>
+          <a href="organizers.html" class="text-primary-600 font-medium">Организаторам</a>
+        </div>
+                <div class="flex items-center gap-3">
+          <div data-auth="guest-menu" class="flex items-center gap-3">
+            <a href="login.html" data-auth="login" class="text-slate-600 hover:text-primary-600 font-medium hidden sm:block">Войти</a>
+            <a href="register.html" data-auth="register" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition">Регистрация</a>
+          </div>
+          <div data-auth="user-menu" class="hidden items-center gap-3">
+            <a data-user-profile href="profile.html" class="flex items-center gap-2 hover:opacity-90 transition">
+              <div data-user-avatar class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold"></div>
+              <span data-user-name class="text-sm font-medium text-slate-700 hidden sm:inline max-w-[120px] truncate"></span>
+            </a>
+            <a href="my-team.html" class="text-sm text-primary-600 font-medium hidden sm:inline hover:text-primary-700">Моя команда</a>
+            <button data-auth="logout" class="text-slate-500 hover:text-red-600 text-sm">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="gradient-bg text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-6">Инструменты для организаторов<br>хакатонов и соревнований</h1>
+      <p class="text-lg text-blue-100 max-w-2xl mx-auto mb-8">Автоподбор команд, модерация, аналитика и коммуникация с участниками — всё в одной платформе</p>
+      <a href="#contact" class="inline-block bg-white text-primary-700 hover:bg-blue-50 px-8 py-3.5 rounded-xl font-semibold transition shadow-lg">Оставить заявку</a>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-bold mb-4">Что получает организатор</h2>
+        <p class="text-slate-600 text-lg">Решения, которые экономят часы ручной работы по формированию команд</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Автоподбор команд</h3>
+          <p class="text-slate-600">Алгоритм собирает сбалансированные команды с учётом навыков, ответов анкеты и признака разнообразия. Куратор может править результат drag-and-drop.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-violet-100 text-violet-600 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Анкета команды</h3>
+          <p class="text-slate-600">Задайте кастомные поля. Капитан заполняет при создании команды. Удобно для отбора и последующей аналитики.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Аналитика и KPI</h3>
+          <p class="text-slate-600">Воронка регистраций, процент участников в командах, прогресс по метрикам. Экспорт в Excel.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Рассылки</h3>
+          <p class="text-slate-600">Email и Telegram-уведомления. Сегментация: все, без команды, по трекам, по статусам.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Модерация и роли</h3>
+          <p class="text-slate-600">Модерация команд перед допуском. Роли: владелец, редактор, куратор, эксперт, просмотр.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Интеграция с событием</h3>
+          <p class="text-slate-600">Страница мероприятия, регистрация, треки, задания — и сразу подбор команд в том же пространстве.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-16 bg-slate-100">
+    <div class="max-w-xl mx-auto px-4">
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold mb-2 text-center">Оставить заявку</h2>
+        <p class="text-slate-600 text-center mb-6">Расскажите о мероприятии — подберём формат работы с командами</p>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Имя и компания</label>
+            <input type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <input type="email" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Тип мероприятия и примерные даты</label>
+            <textarea rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-xl font-semibold transition">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+    © 2026 TeamUp · support@teamup.dev
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
